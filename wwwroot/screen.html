@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Yeni il yolkası</title>
+  <link rel="stylesheet" href="css/screen.css">
+</head>
+<body>
+  <!-- Snow covers the whole window; everything else lives in a fixed 1920x1080 "stage" scaled to fit. -->
+  <canvas id="snow"></canvas>
+
+  <div id="stage">
+    <div class="title">Yeni iliniz mübarək! <span id="year"></span></div>
+    <div class="counter">Yolkada <b id="count">0</b> qonaq</div>
+
+    <svg id="tree" viewBox="0 0 1920 1080" aria-hidden="true"></svg>
+    <div id="ornaments"></div>
+
+    <div class="qr-box">
+      <div id="qr"></div>
+      <div class="qr-text">Skan et və yolkaya qoşul</div>
+      <div id="qr-warn" hidden>⚠ Bu səhifəni trycloudflare.com ünvanı ilə açın, yoxsa QR telefonlarda işləməyəcək</div>
+    </div>
+
+    <!-- New guest is first shown here, big, then flies to the tree. -->
+    <div id="spotlight">
+      <div class="spot-photo"><img alt=""></div>
+      <div class="spot-name"></div>
+      <div class="spot-wish"></div>
+    </div>
+  </div>
+
+  <button id="fullscreen" type="button">⛶ Tam ekran</button>
+  <div id="conn" title="Serverlə əlaqə"></div>
+
+  <script src="lib/signalr.min.js"></script>
+  <script src="lib/qrcode.js"></script>
+  <script src="js/screen.js"></script>
+</body>
+</html>

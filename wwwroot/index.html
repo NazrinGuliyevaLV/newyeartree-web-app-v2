@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a1a36">
+  <title>Yolkaya qoşul 🎄</title>
+  <link rel="stylesheet" href="css/guest.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div class="tree-emoji">🎄</div>
+      <h1>Yeni il yolkası</h1>
+      <p class="lead">Selfi çək və yolkaya as!</p>
+    </header>
+
+    <!-- Step 1: form -->
+    <form id="form" novalidate>
+      <label for="name">Adın</label>
+      <input id="name" name="name" maxlength="30" autocomplete="given-name" placeholder="Məsələn: Aygün" required>
+
+      <label for="wish">Arzun <span class="muted">(istəyə bağlı)</span></label>
+      <input id="wish" name="wish" maxlength="60" placeholder="Məsələn: Hamıya can sağlığı!">
+
+      <div class="photo-area">
+        <div id="preview" class="preview" hidden>
+          <canvas id="canvas" width="600" height="600"></canvas>
+        </div>
+        <!-- Labels open the (visually hidden) file inputs: the most reliable way on iOS Safari. -->
+        <input id="camera" class="file-input" type="file" accept="image/*" capture="user">
+        <input id="gallery" class="file-input" type="file" accept="image/*">
+        <label for="camera" id="btn-camera" class="btn btn-big" role="button">📸 Selfi çək</label>
+        <label for="gallery" id="btn-gallery" class="link" role="button">və ya qalereyadan seç</label>
+      </div>
+
+      <div id="error" class="error" role="alert" hidden></div>
+
+      <button type="submit" id="submit" class="btn btn-primary" disabled>Yolkaya göndər 🎁</button>
+    </form>
+
+    <!-- Step 2: success -->
+    <section id="done" class="done" hidden>
+      <div class="big-emoji">✨🎄✨</div>
+      <h2>Şəklin yolkaya göndərildi! Ekrana bax 🎄</h2>
+      <p id="pending-note" class="muted" hidden>Moderator təsdiqlədikdən sonra şəklin yolkada görünəcək.</p>
+      <button type="button" id="again" class="btn">Yenə şəkil göndər</button>
+    </section>
+  </main>
+
+  <script src="js/guest.js"></script>
+</body>
+</html>

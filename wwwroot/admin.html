@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Moderasiya paneli</title>
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <!-- PIN login -->
+  <section id="login" class="login">
+    <h1>🎄 Moderasiya paneli</h1>
+    <form id="login-form">
+      <label for="pin">PIN kodu</label>
+      <input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required>
+      <button type="submit">Daxil ol</button>
+      <div id="login-error" class="error" hidden></div>
+    </form>
+  </section>
+
+  <!-- Panel -->
+  <div id="panel" hidden>
+    <header class="top">
+      <h1>🎄 Moderasiya paneli <span id="conn" class="conn">…</span></h1>
+      <div class="actions">
+        <label class="toggle">
+          <input type="checkbox" id="auto">
+          <span>Avtomatik təsdiq</span>
+        </label>
+        <a href="/screen.html" target="_blank">Böyük ekran ↗</a>
+        <a href="/" target="_blank">Qonaq səhifəsi ↗</a>
+        <button id="clear" class="danger">Yolkanı təmizlə</button>
+        <button id="logout" class="plain">Çıxış</button>
+      </div>
+    </header>
+
+    <div id="msg" class="error" hidden></div>
+
+    <h2>Gözləyənlər <span id="pending-count" class="badge">0</span></h2>
+    <div id="pending" class="grid"></div>
+    <p id="pending-empty" class="empty">Gözləyən şəkil yoxdur.</p>
+
+    <h2>Təsdiqlənənlər <span id="approved-count" class="badge">0</span></h2>
+    <div id="approved" class="grid"></div>
+    <p id="approved-empty" class="empty">Hələ təsdiqlənmiş şəkil yoxdur.</p>
+  </div>
+
+  <template id="card">
+    <div class="card">
+      <img loading="lazy" alt="">
+      <div class="info">
+        <div class="name"></div>
+        <div class="wish"></div>
+        <div class="time"></div>
+      </div>
+      <div class="buttons"></div>
+    </div>
+  </template>
+
+  <script src="lib/signalr.min.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
